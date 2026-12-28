@@ -22,9 +22,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-es.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/retrato-puntos.png" as="image">
-<link rel="stylesheet" href="assets/css/app.css?v=b1bcfc822a">
+<link rel="stylesheet" href="assets/css/app.css?v=8acab324d5">
 <script>document.documentElement.className='js';</script>
-<script type="module" src="assets/js/app.js?v=655e5efa76"></script>
+<script type="module" src="assets/js/app.js?v=c01bc01195"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Sergio Achivare Balderrama","jobTitle":"Arquitecto de soluciones de datos e IA; Responsable Nacional de Business Intelligence","url":"https://datastudios-scz.github.io/portafolio-sergioachivare/","image":"https://datastudios-scz.github.io/portafolio-sergioachivare/assets/img/retrato-800.webp","email":"mailto:sergio.aracata20@gmail.com","telephone":"+59176315934","address":{"@type":"PostalAddress","addressCountry":"BO"},"knowsAbout":["Business Intelligence","Power BI","Ingeniería de datos","SQL Server","SSIS","Microsoft Fabric","Azure","Active Directory","Seguridad de la información","Auditoría de sistemas","AppSheet","Node.js","Modelos de lenguaje locales","Agentes de IA","Azure CLI","Power BI Embedded"]}
 </script>
@@ -61,6 +61,7 @@
   <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="1.6"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></g></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="1.6"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5M12 14.4v2.4"/></g></symbol>
   <symbol id="i-audit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5V8h4"/><circle cx="11.4" cy="13.4" r="2.6"/><path d="m13.3 15.3 2.2 2.2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.8 4.6 4.6L19.5 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -70,7 +71,7 @@
   <a class="bar__mark" href="#inicio">SA<span class="sr-only">: Sergio Achivare, ir al inicio</span></a>
   <p class="bar__chapter" aria-hidden="true"><span data-chapter>Inicio</span></p>
   <div class="bar__actions">
-    <p class="bar__count" aria-hidden="true"><span data-current>01</span><span class="bar__total"> / 16</span></p>
+    <p class="bar__count" aria-hidden="true"><span data-current>01</span><span class="bar__total"> / 20</span></p>
     <button class="bar__btn" type="button" data-open-index aria-haspopup="dialog" aria-controls="indice">Índice</button>
     <a class="bar__btn bar__btn--accent" href="#contacto">Contacto</a>
   </div>
@@ -738,7 +739,204 @@
     </div></div>
   </section>
 
-  <!-- 17 · Contacto -->
+  <!-- 17 · Caso real: la fábrica de contenidos -->
+  <section class="slide slide--fabrica" id="fabrica" data-title="Fábrica de contenidos" data-chapter="Caso real" data-theme="dark">
+    <div class="slide__scroll"><div class="slide__inner">
+      <header class="slide__head slide__head--row">
+        <h2 tabindex="-1">Entra una noticia y sale publicada en las redes</h2>
+        <p class="lead">Un canal de televisión pasaba a mano unas 100 notas por día a sus redes: copiar, diseñar, aprobar por chat y subir. Construí la línea que hace lo repetitivo. El criterio sigue siendo de las personas.</p>
+      </header>
+      <div class="fab" data-fx="fabrica" style="--at:2">
+        <div class="fab__stage" role="img" aria-label="Animación: una noticia recorre una línea de seis estaciones. Un robot la lee del portal, la IA escribe el texto de cada red y un control descarta la cifra que la nota no tiene, la visión por computadora encuentra la cara y encuadra la foto, nueve controles la revisan, lo de rutina sale solo y lo delicado lo aprueba una persona, y al final sale en Facebook e Instagram.">
+          <div class="fab__cam"><div class="fab__world">
+
+            <div class="st" data-nota="gol" style="--i:0;--who:var(--robot)">
+              <p class="st__word">Lee<small>Robot</small></p>
+              <div class="st__panel lee">
+                <p class="st__cab"><span>tucanal.com</span><span>Notas de hoy</span></p>
+                <ul>
+                  <li class="lee__nueva"><div><time>10:08</time><p><b data-t="titulo">Gol en el último minuto: el equipo local ya está en la final</b><small data-t="sec">Deportes</small></p></div></li>
+                  <li><div><time>10:02</time><p><b>Lluvias en el norte: qué rutas siguen abiertas</b><small>Clima</small></p></div></li>
+                  <li><div><time>09:51</time><p><b>El festival de la ciudad ya tiene cartelera</b><small>Cultura</small></p></div></li>
+                  <li><div><time>09:40</time><p><b>Vacunación: los puntos habilitados este sábado</b><small>Salud</small></p></div></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="st" data-nota="gol" style="--i:1;--who:var(--ia)">
+              <p class="st__word">Escribe<small>IA</small></p>
+              <div class="st__panel esc">
+                <p class="st__cab"><span>Texto para Facebook</span><span>Modelo de lenguaje</span></p>
+                <p class="esc__txt"><span data-t="ini">El gol que hizo saltar a </span><s data-t="mal">40.000 hinchas</s> <ins data-t="bien">toda la tribuna</ins><span data-t="fin">: mira cómo fue la jugada</span></p>
+                <p class="esc__no"><svg><use href="#i-shield"/></svg>No está en la nota: se descarta</p>
+                <ul class="esc__redes"><li>Facebook</li><li>Instagram</li><li>WhatsApp</li></ul>
+              </div>
+            </div>
+
+            <div class="st is-on" data-nota="gol" style="--i:2;--who:var(--robot)">
+              <p class="st__word">Pinta<small>Visión</small></p>
+              <div class="st__panel pin">
+                <p class="st__cab"><span>Foto de la nota</span><span>Encuadre por la cara</span></p>
+                <div class="pin__fila">
+                  <div class="pin__foto"><i class="pin__marco"></i><i class="pin__cara"></i></div>
+                  <ul class="pin__fmt"><li></li><li></li><li></li></ul>
+                </div>
+                <p class="st__fin">Un arte para cada formato</p>
+              </div>
+            </div>
+
+            <div class="st" data-nota="gol" style="--i:3;--who:var(--regla)">
+              <p class="st__word">Controla<small>Reglas</small></p>
+              <div class="st__panel ctl">
+                <p class="st__cab"><span>Semáforo de la pieza</span><span>9 controles</span></p>
+                <ul><li>Etapa completa</li><li>Formato de cada red</li><li>Arte con plantilla</li><li>Palabras prohibidas</li><li class="ctl__cuidado">Nivel de cuidado</li><li>Origen de la foto</li><li>Material de agencia</li><li>Hora de la nota</li><li>Devoluciones</li></ul>
+                <p class="st__fin" data-t="control">Todo en verde: puede salir</p>
+              </div>
+            </div>
+
+            <div class="st" data-nota="gol" style="--i:4;--who:var(--persona)">
+              <p class="st__word">Firma<small>Persona</small></p>
+              <div class="st__panel fir">
+                <p class="st__cab"><span>Quién decide</span><span>Se elige por sección</span></p>
+                <div class="fir__reparto">
+                  <div><b>Sale sola</b><ul><li class="es-gol">Deportes</li><li>Cultura</li><li>Tendencias</li></ul></div>
+                  <div><b>La firma una persona</b><ul><li class="es-puente">Política</li><li>Economía</li><li>Salud</li></ul></div>
+                </div>
+                <div class="fir__pie">
+                  <p class="st__fin" data-t="firma">De rutina y en verde: sale sola</p>
+                  <p class="fir__aviso"><svg><use href="#i-user"/></svg><span><b>Te toca firmar</b><small>Política, en ámbar</small></span><i>Aprobar</i></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="st" data-nota="gol" style="--i:5;--who:var(--robot)">
+              <p class="st__word">Publica<small>Robot</small></p>
+              <div class="st__panel pub">
+                <ul>
+                  <li><p><b>Facebook</b><small>10:14</small></p><div class="arte"><i class="arte__foto"></i><span class="arte__marca">tu canal</span><p><small data-t="sec">Deportes</small><b data-t="arte">Gol en el último minuto: el local está en la final</b></p></div><p class="pub__n"><b data-to="18400">18.400</b> vistas</p></li>
+                  <li><p><b>Instagram</b><small>10:14</small></p><div class="arte"><i class="arte__foto"></i><span class="arte__marca">tu canal</span><p><small data-t="sec">Deportes</small><b data-t="arte">Gol en el último minuto: el local está en la final</b></p></div><p class="pub__n"><b data-to="22900">22.900</b> vistas</p></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fab__belt"><i></i></div>
+            <div class="fab__load">
+              <div class="pz is-nacida is-arte" data-nota="gol"><div class="pz__cuerpo">
+                <div class="pz__nota"><small data-t="sec">Deportes</small><b data-t="titulo">Gol en el último minuto: el equipo local ya está en la final</b><i class="pz__foto"></i><span></span><span></span><span></span></div>
+                <div class="arte"><i class="arte__foto"></i><span class="arte__marca">tu canal</span><p><small data-t="sec">Deportes</small><b data-t="arte">Gol en el último minuto: el local está en la final</b></p></div>
+                <i class="pz__luz"></i>
+                <span class="pz__sello"><b data-t="sello">Sale sola</b><small data-t="por">por reglas</small></span>
+              </div></div>
+            </div>
+          </div></div>
+        </div>
+        <span class="fab__tag">Datos de ejemplo</span>
+        <ol class="fab__steps">
+          <li style="--who:var(--robot)"><button type="button">Lee<small>Robot</small></button><p>Revisa el portal cada pocos minutos y toma cada nota nueva.</p></li>
+          <li style="--who:var(--ia)"><button type="button">Escribe<small>IA</small></button><p>Un texto para cada red. Lo que la nota no dice, se descarta.</p></li>
+          <li class="is-on" style="--who:var(--robot)"><button type="button">Pinta<small>Visión</small></button><p>Encuentra la cara, encuadra la foto y arma el arte.</p></li>
+          <li style="--who:var(--regla)"><button type="button">Controla<small>Reglas</small></button><p>Nueve controles. Con uno en rojo, la pieza no avanza.</p></li>
+          <li style="--who:var(--persona)"><button type="button">Firma<small>Persona</small></button><p>Lo de rutina sale solo. Lo delicado lo aprueba alguien.</p></li>
+          <li style="--who:var(--robot)"><button type="button">Publica<small>Robot</small></button><p>Facebook e Instagram, sin repetir, y mide cada resultado.</p></li>
+        </ol>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 18 · Caso real: los agentes -->
+  <section class="slide slide--agentes" id="agentes" data-title="Agentes en el equipo" data-chapter="Caso real" data-theme="light">
+    <div class="slide__scroll"><div class="slide__inner case case--agentes">
+      <div class="case__text">
+        <h2 tabindex="-1">Agentes que proponen, personas que deciden</h2>
+        <p class="lead">No son un chat suelto. Cada agente es una ficha que se arma desde una pantalla, sin programar, y el equipo lo llama con un @ en la conversación de la tarea.</p>
+        <ul class="feats">
+          <li><strong>Herramientas con nivel.</strong> Unas solo miran, otras proponen y pocas cambian algo.</li>
+          <li><strong>Memoria con fuente.</strong> Leen las normas vigentes y dicen cuál aplicaron.</li>
+          <li><strong>Topes y traza.</strong> Pasos, tokens y gasto por mes, con el costo de cada corrida.</li>
+          <li><strong>El modelo justo para cada tarea.</strong> Uno liviano para escribir, uno que ve imágenes para encuadrar.</li>
+          <li><strong>La IA no aprueba.</strong> Deja el trabajo listo y firma una persona.</li>
+        </ul>
+      </div>
+      <div class="case__media">
+        <figure class="agt" data-fx="agentes" data-nota="gol" role="img" aria-label="Animación: en la tarea de una nota, Lucía le pide a un agente que centre al jugador, que quedó cortado en el arte. Debajo se ve la ficha del agente trabajando: lee sus instrucciones, mira la foto, prueba cuatro encuadres, consulta la norma de diseño, elige el C y rehace el arte, con cuatro pasos de ocho y un costo de 0,004 dólares. Después un agente revisor confirma que cumple las normas y Lucía aprueba.">
+          <div class="agt__in">
+            <div class="agt__tarea">
+              <p class="agt__cab"><b>Gol en el último minuto</b><span>Tarea de Deportes, en revisión</span></p>
+              <div class="agt__cuerpo">
+                <div class="agt__arte"><div class="arte"><i class="arte__foto"></i><span class="arte__marca">tu canal</span><p><small>Deportes</small><b>Gol en el último minuto: el local está en la final</b></p></div><i class="agt__mira"></i><span class="agt__sello"><svg><use href="#i-check"/></svg>Aprobada</span></div>
+                <div class="agt__chat">
+                  <p class="bur bur--yo"><small>Lucía, creadora de contenido</small><span><b>@creador.redimensionar</b> el jugador quedó cortado, céntralo</span></p>
+                  <p class="bur bur--a1"><small>Redimensionar<i>IA</i></small><span>Elegí el C: se ven enteros la cara y los brazos. El arte ya está cambiado.</span></p>
+                  <p class="bur bur--a2"><small>Revisor<i>IA</i></small><span>Leí 14 normas y las cumple todas. Falta tu firma.</span></p>
+                  <div class="agt__pie"><p class="agt__caja"><span data-q>Escribe, o llama a un agente con @</span></p><p class="agt__ok"><span>Aprobar</span><b><svg><use href="#i-check"/></svg>Aprobada por Lucía</b></p></div>
+                </div>
+              </div>
+            </div>
+            <div class="agt__ficha">
+              <p class="agt__quien"><b>Ficha de Redimensionar</b><small>Modelo que ve imágenes</small><span><i>Trabajando</i><i>Listo en 9 segundos</i></span></p>
+              <dl>
+                <div data-p="ins"><dt>Instrucciones</dt><dd>Que se vean enteros la cara y el gesto. Si ninguna opción mejora, no cambies nada.</dd></div>
+                <div data-p="her"><dt>Herramientas</dt><dd><ul class="agt__her"><li>Ver la foto<i>mira</i></li><li>Probar encuadres<i>mira</i></li><li>Rehacer el arte<i>cambia</i></li></ul></dd></div>
+                <div data-p="top"><dt>Topes</dt><dd><p>Pasos <b><span data-to="4">4</span> de 8</b><i style="--v:50%"></i></p><p>Este mes <b>US$ <span data-to="0.62" data-dec="2">0,62</span> de 5</b><i style="--v:12.4%"></i></p><p>Esta corrida <b>US$ <span data-to="0.004" data-dec="3">0,004</span></b></p></dd></div>
+                <div data-p="mem"><dt>Memoria: normas vigentes y su fuente</dt><dd><ul class="agt__her"><li>El título nunca tapa una cara<i>diseño</i></li><li>Un menor de edad no se identifica<i>ley</i></li><li>Sin violencia explícita<i>red social</i></li></ul></dd></div>
+                <div data-p="enc"><dt>Encuadres que probó</dt><dd><ul class="agt__enc"><li>A</li><li>B</li><li>C</li><li>D</li></ul></dd></div>
+              </dl>
+            </div>
+          </div>
+          <span class="agt__tag">Datos de ejemplo</span>
+        </figure>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 19 · Caso real: aprendizajes -->
+  <section class="slide slide--aprende" id="aprendizajes" data-title="Aprendizajes" data-chapter="Caso real" data-theme="dark">
+    <div class="slide__scroll"><div class="slide__inner">
+      <header class="slide__head slide__head--row">
+        <h2 tabindex="-1">Lo que una demo no enseña</h2>
+        <p class="lead">Que un modelo acierte una vez es fácil. Que trabaje bien todos los días es ingeniería.</p>
+      </header>
+      <div class="apr">
+        <figure class="mem" data-fx="memoria">
+          <figcaption><h3>La memoria subía sin parar</h3><p>Servicio en producción, MB por hora. Datos reales</p></figcaption>
+          <div class="mem__plot" role="img" aria-label="Gráfico de línea con datos reales: la memoria del servicio sube de 103 a 1.215 megabytes en dos días. Con el arreglo en producción baja a 87 y nueve horas después sigue en 99.">
+            <svg viewBox="0 0 60 1300" preserveAspectRatio="none">
+              <path class="mem__g" d="M0,1300H60M0,800H60M0,300H60"/>
+              <path class="mem__a" d="M0.84,1197L1.46,1190L2.46,1183L3.46,1166L4.46,1155L5.46,1137L6.46,1119L7.46,1107L8.46,1083L9.46,1058L10.46,1040L11.46,1011L12.46,987L13.46,955L14.46,935L15.46,911L16.46,883L17.46,849L18.46,816L19.46,784L20.46,746L21.46,729L22.46,699L23.46,654L24.46,635L25.46,631L26.46,626L27.46,599L28.46,598L29.46,575L30.46,569L31.46,557L32.46,537L33.46,505L34.46,477L35.46,480L36.46,443L37.46,409L38.46,405L39.46,370L40.46,336L41.46,310L42.46,274L43.46,257L44.46,226L45.46,176L46.46,172L47.46,95L48.46,85L49.21,121V1300H0.84Z"/>
+              <path class="mem__a mem__a--ok" d="M49.83,1213L50.46,1206L51.46,1205L52.46,1203L53.46,1204L54.46,1198L55.46,1197L56.46,1198L57.46,1189L58.08,1201V1300H49.83Z"/>
+              <path class="mem__l" d="M0.84,1197L1.46,1190L2.46,1183L3.46,1166L4.46,1155L5.46,1137L6.46,1119L7.46,1107L8.46,1083L9.46,1058L10.46,1040L11.46,1011L12.46,987L13.46,955L14.46,935L15.46,911L16.46,883L17.46,849L18.46,816L19.46,784L20.46,746L21.46,729L22.46,699L23.46,654L24.46,635L25.46,631L26.46,626L27.46,599L28.46,598L29.46,575L30.46,569L31.46,557L32.46,537L33.46,505L34.46,477L35.46,480L36.46,443L37.46,409L38.46,405L39.46,370L40.46,336L41.46,310L42.46,274L43.46,257L44.46,226L45.46,176L46.46,172L47.46,95L48.46,85L49.21,121"/>
+              <path class="mem__l mem__l--ok" d="M49.83,1213L50.46,1206L51.46,1205L52.46,1203L53.46,1204L54.46,1198L55.46,1197L56.46,1198L57.46,1189L58.08,1201"/>
+            </svg>
+            <span class="mem__y" style="--y:0">0</span><span class="mem__y" style="--y:500">500</span><span class="mem__y" style="--y:1000">1.000</span>
+            <span class="mem__x" style="--x:0">26 dic</span><span class="mem__x" style="--x:24">27 dic</span><span class="mem__x" style="--x:48">28 dic</span>
+            <span class="mem__ref" data-in="grow-y" style="--x:49.58;--d:2.7s"></span>
+            <b class="mem__v mem__v--max" data-in="pop" style="--x:48.46;--y:1215;--d:2.35s">1.215</b>
+            <b class="mem__v mem__v--ref" data-in="pop" style="--x:49.58;--y:330;--d:2.85s">Arreglo en producción</b>
+            <b class="mem__v mem__v--fin" data-in="pop" style="--x:58.08;--y:99;--d:3.7s">99</b>
+            <span class="mem__cruz"></span><span class="mem__tip"></span>
+          </div>
+          <p class="mem__nota">Medí cada proceso, repetí la fuga en un contenedor igual al real y encontré la causa: la librería de base de datos guardaba cada consulta distinta.</p>
+        </figure>
+        <dl class="lecc">
+          <div><dt>La IA completa lo que no sabe</dt><dd>Un control con reglas descarta los nombres, cifras y fechas que la nota no tiene.</dd></div>
+          <div><dt>El modelo opina, no mide</dt><dd>El código calcula y dibuja las opciones. El modelo las mira y elige.</dd></div>
+          <div><dt>Un agente sin topes es una cuenta abierta</dt><dd>Cada uno tiene límite de pasos, de tokens y de gasto por mes.</dd></div>
+          <div><dt>Reintentar puede publicar dos veces</dt><dd>Si una red no contesta, la base de datos impide repetir y decide una persona.</dd></div>
+          <div><dt>Lo que se prueba distinto, falla distinto</dt><dd>Un ambiente espejo de producción: la misma imagen pasa de uno al otro.</dd></div>
+          <div><dt>Programar con agentes pide método</dt><dd>Los dirijo con especificación, pruebas y una decisión escrita por cada cambio importante.</dd></div>
+        </dl>
+      </div>
+      <dl class="cifras">
+        <div><dt>26 días</dt><dd>de la primera evaluación a la primera versión en producción</dd></div>
+        <div><dt>Cerca de 90</dt><dd>publicaciones por día en Facebook e Instagram</dd></div>
+        <div><dt>280 de 281</dt><dd>publicaciones sin falla, medidas en tres días seguidos</dd></div>
+        <div><dt>Más de 3.400</dt><dd>pruebas automáticas antes de cada versión</dd></div>
+      </dl>
+      <ul class="tags" aria-label="Con qué está construida"><li>TypeScript</li><li>Node.js</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Azure</li><li>LLM por API</li><li>Visión por computadora</li><li>Claude Code</li></ul>
+    </div></div>
+  </section>
+
+  <!-- 20 · Contacto -->
   <section class="slide slide--contacto" id="contacto" data-title="Contacto" data-chapter="Contacto" data-theme="dark">
     <div class="slide__scroll"><div class="slide__inner contact">
       <div class="contact__photo">

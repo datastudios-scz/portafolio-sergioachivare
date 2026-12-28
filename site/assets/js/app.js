@@ -949,6 +949,253 @@ FX.aimap = {
   },
 };
 
+/* ---------- Caso real: la línea de la fábrica ----------
+   La cinta (--at) lleva una pieza por seis estaciones y la cámara (--cam, --z) la sigue. Cada
+   estación muestra el trabajo sobre la pieza que tiene delante, así que cuando la cinta avanza
+   se vuelven a vestir todas; solo la activa se anima, con las clases s1 a s4. */
+const NOTAS = {
+  gol: {
+    sec: 'Deportes', titulo: 'Gol en el último minuto: el equipo local ya está en la final', arte: 'Gol en el último minuto: el local está en la final',
+    ini: 'El gol que hizo saltar a ', mal: '40.000 hinchas', bien: 'toda la tribuna', fin: ': mira cómo fue la jugada',
+    control: 'Todo en verde: puede salir', firma: 'De rutina y en verde: sale sola', sello: 'Sale sola', por: 'por reglas',
+  },
+  puente: {
+    sec: 'Política', titulo: 'La alcaldesa anuncia que el puente nuevo abre este lunes', arte: 'La alcaldesa anuncia que el puente abre el lunes',
+    ini: 'El puente nuevo abre este lunes, ', mal: 'tras 3 años de obra', bien: 'según la alcaldesa', fin: ': lo que se sabe hasta ahora',
+    control: 'Política, en ámbar: la firma una persona', firma: 'Lo delicado no sale sin una firma', sello: 'Aprobada', por: 'por una persona',
+  },
+};
+const otraNota = (n) => (n === 'gol' ? 'puente' : 'gol');
+function vestir(el, nota) {
+  el.dataset.nota = nota;
+  $$('[data-t]', el).forEach((t) => { t.textContent = NOTAS[nota][t.dataset.t]; });
+}
+const pasos = (e, n) => [1, 2, 3, 4].forEach((j) => e.classList.toggle(`s${j}`, j <= n));
+
+// lo que pasa en cada estación desde que llega la pieza: devuelve cuánto dura
+const TURNOS = [
+  ({ at, paso, hero }) => { paso(250, 1); at(1050, () => hero.classList.add('is-nacida')); return 2500; },
+  ({ at, paso, e, nota, prisa }) => {
+    const t = NOTAS[nota], [ini, mal, bien, fin] = ['ini', 'mal', 'bien', 'fin'].map((k) => $(`[data-t="${k}"]`, e));
+    const ms = 24 * prisa;
+    let m = typeInto(at, mal, t.mal, typeInto(at, ini, t.ini, 150, ms), ms);
+    paso(m + 260, 2);
+    m = typeInto(at, fin, t.fin, typeInto(at, bien, t.bien, m + 1000 * prisa, ms), ms);
+    paso(m + 150, 4);
+    return m + 1500;
+  },
+  ({ at, paso, luz }) => { paso(150, 1); paso(900, 2); at(1950, () => luz('is-arte')); paso(2750, 4); return 4100; },
+  ({ paso, luz }) => { luz(); paso(120, 1); paso(1500, 4); return 3100; },
+  ({ at, paso, nota, hero }) => {
+    paso(250, 1);
+    if (nota === 'gol') { paso(900, 4); at(1000, () => hero.classList.add('is-ok')); return 2900; }
+    paso(850, 2); paso(2000, 3); paso(2180, 4);
+    at(2250, () => hero.classList.add('is-ok'));
+    return 4000;
+  },
+  ({ at, paso, e, el }) => {
+    paso(120, 1);
+    $$('[data-to]', e).forEach((n) => { n.textContent = numText(n, 0); at(700, () => countUp(el, n, 1700)); });
+    return 3500;
+  },
+];
+
+FX.fabrica = {
+  init(el) {
+    const hero = $('.pz', el);
+    const st = { el, hero, i: 2, nota: 'gol', cam: $('.fab__cam', el), ests: $$('.st', el), steps: $$('.fab__steps li', el) };
+    $$('.ctl li', el).forEach((l, n) => l.style.setProperty('--n', n));
+    // las piezas de adelante y de atrás: en una línea, todas las estaciones trabajan a la vez
+    st.otras = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].map((k) => {
+      const g = hero.cloneNode(true);
+      g.classList.add('pz--otra', 'is-nacida');
+      g.style.setProperty('--k', k);
+      g._k = k;
+      hero.before(g);
+      return g;
+    });
+    el._fab = st;
+    this.cinta(st);
+    st.steps.forEach((li, i) => $('button', li).addEventListener('click', () => {
+      st.user = true;
+      stopSeq(el);
+      if (RM) this.quieta(st, i); else this.ir(st, i);
+    }));
+    // desde el arranque: así ni la primera entrada pinta la escena durante la transición
+    el._reset = () => {
+      if (RM) return;
+      Object.assign(st, { user: false, vuelta: 0, nota: 'gol' });
+      el.classList.add('is-oscura');
+      this.inicio(st);
+    };
+  },
+  // pone cada pieza y cada estación en lo que le toca con la cinta en la estación i
+  cinta(st) {
+    const { i, nota } = st, tanda = ['gol', 'puente', 'gol', 'puente', 'gol'];
+    const deK = (k) => (k === 0 ? nota : Math.abs(k) === 5 ? otraNota(nota) : tanda[(k + 5) % 5]);
+    st.el.style.setProperty('--at', i);
+    st.otras.forEach((g) => {
+      const s = i + g._k;
+      vestir(g, deK(g._k));
+      g.classList.toggle('is-fuera', s < 0 || s > 5);
+      g.classList.toggle('is-arte', s > 1);
+      g.classList.toggle('is-ok', s > 3);
+    });
+    st.ests.forEach((e, s) => {
+      vestir(e, deK(s - i));
+      $$('[data-to]', e).forEach((n) => { n.textContent = numText(n, +n.dataset.to); });
+      e.classList.toggle('is-on', s === i);
+      pasos(e, 4);
+    });
+  },
+  marcar(st, i) {
+    st.steps.forEach((li, s) => {
+      const b = $('button', li);
+      li.classList.toggle('is-on', s === i);
+      li.classList.toggle('is-hecha', !st.user && s < i);
+      if (s === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    st.el.classList.toggle('is-auto', !st.user && !RM && i >= 0);
+  },
+  // sin movimiento: la estación pedida, terminada
+  quieta(st, i) {
+    st.i = i;
+    this.cinta(st);
+    vestir(st.hero, st.nota);
+    ['is-nacida', 'is-arte', 'is-ok'].forEach((c, k) => st.hero.classList.toggle(c, i >= [0, 2, 4][k]));
+    st.el.classList.remove('is-lejos', 'is-live', 'is-oscura');
+    this.marcar(st, i);
+  },
+  // plano general: la cámara se aleja y se pone de costado, y la línea entera se pierde en el fondo
+  lejos(st) {
+    st.el.classList.add('is-lejos');
+    st.cam.animate([{ transform: 'translateX(2.5%)' }, { transform: 'none' }], { duration: 2600, easing: 'cubic-bezier(.2, .6, .2, 1)' });
+    this.marcar(st, -1);
+  },
+  ir(st, i) {
+    const { el, hero } = st, at = seq(el), lejos = el.classList.contains('is-lejos');
+    const viaje = st.i !== i || lejos ? 1050 : 200;
+    if (viaje > 1000 && !lejos) st.cam.animate([{ transform: 'scale(1)' }, { transform: 'scale(.92)', offset: .45 }, { transform: 'scale(1)' }], { duration: 1250, easing: 'ease-in-out' });
+    st.i = i;
+    this.cinta(st);
+    const e = st.ests[i];
+    pasos(e, 0);
+    if (i === 1) $$('[data-t]', e).forEach((n) => { n.textContent = ''; });
+    vestir(hero, st.nota);
+    ['is-nacida', 'is-arte', 'is-ok'].forEach((c, k) => hero.classList.toggle(c, i > [0, 2, 4][k]));
+    hero.classList.remove('is-luz');
+    hero.style.setProperty('--luz', getComputedStyle(e).getPropertyValue('--who'));
+    el.classList.remove('is-lejos', 'is-oscura');
+    const luz = (c) => { hero.classList.add('is-luz'); if (c) hero.classList.add(c); };
+    const prisa = st.vuelta && !st.user ? .7 : 1; // la segunda nota se escribe más rápido: ya se vio cómo
+    const dura = viaje + TURNOS[i]({
+      e, el, hero, luz, prisa, nota: st.nota,
+      at: (ms, fn) => at(viaje + ms, fn),
+      paso: (ms, n) => at(viaje + ms, () => pasos(e, n)),
+    });
+    st.steps[i].style.setProperty('--dur', `${dura}ms`);
+    this.marcar(st, i);
+    if (st.user) return;
+    at(dura, () => {
+      if (i < 5) { this.ir(st, i + 1); return; }
+      this.lejos(st);
+      const luego = seq(el);
+      // en el plano general la nota cambia sin que se note: las piezas quedan donde estaban
+      luego(1500, () => { st.vuelta = 1; st.nota = otraNota(st.nota); this.inicio(st); });
+      luego(2300, () => this.ir(st, 0));
+    });
+  },
+  inicio(st) {
+    const { el, hero } = st;
+    el.classList.add('is-live', 'is-corte');
+    st.i = 0;
+    this.cinta(st);
+    vestir(hero, st.nota);
+    hero.classList.remove('is-nacida', 'is-arte', 'is-ok', 'is-luz');
+    this.lejos(st);
+    void el.offsetWidth; // fija este cuadro antes de devolver las transiciones
+    el.classList.remove('is-corte');
+  },
+  enter(el) {
+    const st = el._fab;
+    if (RM) { this.quieta(st, st.user ? st.i : 2); return; }
+    el._reset();
+    // la escena se enciende cuando la transición ya terminó: pintarla por primera vez cuesta ~150 ms
+    const at = seq(el);
+    at(480, () => { el.classList.remove('is-oscura'); this.lejos(st); });
+    at(2700, () => this.ir(st, 0));
+  },
+  leave(el, pause) {
+    const st = el._fab;
+    // en reposo (e impresión) queda la estación del medio terminada, cuando ya no se ve
+    if (pause) stopSeq(el); else seq(el)(900, () => { st.user = false; st.nota = 'gol'; this.quieta(st, 2); });
+  },
+};
+
+/* ---------- Caso real: un agente trabaja en una tarea ----------
+   La corrida va por pasos: cada momento agrega p1 a p12 y el CSS destapa lo que le toca. Lo que
+   el agente usa en cada paso (instrucciones, herramientas, memoria, topes) se enciende en su ficha. */
+const PEDIDO = '@creador.redimensionar el jugador quedó cortado, céntralo';
+const CORRIDA = [300, 850, 1650, 2800, 4200, 5300, 6300, 7600, 8900, 10300, 12100, 12320];
+FX.agentes = {
+  init(el) {
+    const q = $('[data-q]', el);
+    q.dataset.vacio = q.textContent;
+    el._reset = () => {
+      if (RM) return;
+      el.classList.add('is-live');
+      CORRIDA.forEach((_, i) => el.classList.remove(`p${i + 1}`));
+      $$('[data-to]', el).forEach((n) => { n.textContent = numText(n, 0); });
+      q.textContent = '';
+    };
+  },
+  enter(el) {
+    if (RM) { el.classList.remove('is-live'); return; }
+    const q = $('[data-q]', el), nums = $$('[data-to]', el), at = seq(el);
+    const run = () => {
+      el._seq = [];
+      el._reset();
+      const t = typeInto(at, q, PEDIDO, 700, 32);
+      CORRIDA.forEach((ms, i) => at(t + ms, () => el.classList.add(`p${i + 1}`)));
+      at(t + CORRIDA[0], () => { q.textContent = q.dataset.vacio; });
+      at(t + CORRIDA[7], () => nums.forEach((n) => countUp(el, n, 900)));
+      at(t + CORRIDA[11] + 5500, run);
+    };
+    run();
+  },
+  leave(el) {
+    stopSeq(el);
+    // en reposo (e impresión) quedan los números de la corrida terminada
+    $$('[data-to]', el).forEach((n) => { n.textContent = numText(n, +n.dataset.to); });
+    const q = $('[data-q]', el);
+    q.textContent = q.dataset.vacio;
+  },
+};
+
+/* ---------- Caso real: la curva de memoria ----------
+   El trazo se dibuja con CSS. Aquí solo la lectura: el camino del SVG ya trae el dato
+   (x = horas desde el 26 de diciembre, y = 1300 menos los MB), así que no se repite en otro lado. */
+FX.memoria = {
+  init(el) {
+    const plot = $('.mem__plot', el), cruz = $('.mem__cruz', el), tip = $('.mem__tip', el);
+    const pts = $$('.mem__l', el).flatMap((p) => p.getAttribute('d').slice(1).split('L').map((c) => c.split(',').map(Number)));
+    const leer = (e) => {
+      const r = plot.getBoundingClientRect(), h = ((e.clientX - r.left) / r.width) * 60;
+      const [x, y] = pts.reduce((a, b) => (Math.abs(b[0] - h) < Math.abs(a[0] - h) ? b : a));
+      const px = (x / 60) * r.width, py = (y / 1300) * r.height, min = Math.round((x % 24) * 60);
+      cruz.style.transform = `translateX(${px}px)`;
+      cruz.style.setProperty('--py', `${py}px`);
+      tip.innerHTML = `<b>${numFmt(0).format(1300 - y)} MB</b> ${26 + Math.floor(x / 24)} dic, ${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+      // arriba y a la izquierda del punto: la línea sube, así que ahí nunca la tapa
+      tip.style.transform = `translate(${Math.max(0, px - tip.offsetWidth - 10)}px, ${Math.max(-8, py - tip.offsetHeight - 10)}px)`;
+      plot.classList.add('is-leyendo');
+    };
+    plot.addEventListener('pointermove', leer);
+    plot.addEventListener('pointerdown', leer);
+    plot.addEventListener('pointerleave', () => plot.classList.remove('is-leyendo'));
+  },
+};
+
 /* ---------- Banca: mensajes del bot ---------- */
 FX.chat = {
   enter(el, first, resume) {

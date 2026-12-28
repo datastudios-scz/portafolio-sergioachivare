@@ -23,7 +23,13 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # la cola por defecto es de 5: con varias capturas en paralelo Windows rechaza conexiones
+    # (ERR_CONNECTION_REFUSED) y parecen errores del sitio
+    request_queue_size = 128
+
+
 handler = functools.partial(QuietHandler, directory=root)
-with http.server.ThreadingHTTPServer(('127.0.0.1', port), handler) as httpd:
+with Server(('127.0.0.1', port), handler) as httpd:
     print(f'Sirviendo {root}/ en http://127.0.0.1:{port}/', flush=True)
     httpd.serve_forever()

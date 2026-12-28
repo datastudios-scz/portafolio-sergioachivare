@@ -18,6 +18,9 @@ cuenta, una estructura que se construye, un producto que se usa. Nada de "aparec
 | VS Code + MCP: instrucción → medidas → visuales → vista previa | ~6 s + 6,5 s de pausa | 11 ms/carácter; KPIs cuentan 1 s | todo visible |
 | Terminal de infraestructura: comandos → árbol de recursos | ~7 s + 7 s de pausa | 8 ms/carácter | todo visible |
 | Mosaicos de rubros | escalonados 50 ms | `in-pop` | estado final |
+| Fábrica: escena a oscuras → se enciende (0,7 s) → plano general → la cámara baja (1,3 s) → seis estaciones | ~27 s por nota, 2 notas | cámara `cubic-bezier(.66,0,.16,1)`; cinta 1,15 s `cubic-bezier(.6,0,.18,1)`; sello con rebote | estación del medio terminada |
+| Agente en una tarea: pedido (32 ms/carácter) → instrucciones → foto → encuadres → norma → elige → rehace → topes → respuesta → revisor → firma | ~15 s + 5,5 s de pausa | la parte en uso se enciende en azafrán; el arte se corre 1 s `cubic-bezier(.6,0,.18,1)` | corrida terminada |
+| Curva de memoria: sube, se detiene en el arreglo y sigue plana | 4 s | `clip-path` lineal con pausa; rótulos con `in-pop` | curva completa |
 
 ## Reglas
 
@@ -31,4 +34,5 @@ cuenta, una estructura que se construye, un producto que se usa. Nada de "aparec
 - Textos que el JS tipea: su versión final va en el HTML (sin JS e impresión); en pantalla, oculta hasta `.is-play`.
 - Todo bucle se detiene al salir de la diapositiva o con la pestaña oculta (`seq`/`stopSeq`, `fx.leave`).
 - Estados "ocultos hasta animar" siempre bajo `.js` y con su versión final en `@media print`.
+- Una escena grande (muchas capas, 3D) no se pinta durante la transición: entra oculta y se enciende al terminar.
 - Las maquetas usan datos y marcas de ejemplo; nunca datos reales de clientes.

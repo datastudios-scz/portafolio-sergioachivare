@@ -174,6 +174,29 @@ Bitácora de lecciones no obvias. Formato: **Problema → Causa → Solución �
   `Emulation.setCPUThrottlingRate` (×4) y `Profiler` para ver qué función gasta el tiempo.
 - **Cómo evitarlo:** no correr Lighthouse con otras cargas en paralelo (otro Chrome, compilaciones, capturas).
 
+## 2026-12-28 · Una escena pesada frenaba la transición la primera vez
+
+- **Problema:** al entrar por primera vez a la fábrica de contenidos, la transición perdía dos cuadros de ~150 ms.
+  En la segunda visita iba perfecta.
+- **Causa:** no era JavaScript (ninguna tarea larga). La traza de Chrome mostró el proceso de GPU pintando la escena por
+  primera vez y compilando sus sombreados, justo mientras el telón se movía.
+- **Solución:** la escena entra apagada (`visibility: hidden`) y se enciende a los 780 ms, cuando la transición ya
+  terminó. El costo sigue, pero cae cuando nada se mueve, y de paso parece que se prenden las luces.
+- **Cómo evitarlo:** medir la primera entrada en un navegador recién abierto; en la segunda ya está todo en caché.
+
+## 2026-12-28 · Veinte puntos no entraban en el riel
+
+- **Problema:** con tres diapositivas más, el riel se salía de la pantalla en 1280×720.
+- **Causa:** cada punto ocupa 22 px más la separación, y nadie había medido el alto total.
+- **Solución:** en pantallas de hasta 800 px de alto, 3 px entre puntos y 9 entre capítulos. Entran en 650 px de alto.
+- **Cómo evitarlo:** al sumar una diapositiva, mirar el riel en 1280×720 y 1366×650.
+
+## 2026-12-28 · Las capturas en paralelo daban errores que no eran del sitio
+
+- **Problema:** con varias capturas a la vez aparecía `ERR_CONNECTION_REFUSED` en imágenes que sí existen.
+- **Causa:** el servidor de Python acepta 5 conexiones en espera; Windows rechaza las demás.
+- **Solución:** `request_queue_size = 128` en `tools/serve.py`.
+
 ## 2026-11-14 · Un pilar más largo empuja todo el templo
 
 - **Problema:** al sumar gobernanza al pilar de seguridad, la diapositiva de pilares pasó a tener scroll interno

@@ -5,10 +5,12 @@ Skill de referencia para cambios: `motion-slides` (motor y convenciones) y `web-
 ## Archivos
 
 ```
-src/index.html              FUENTE del HTML (17 <section class="slide">, imágenes como <x-img>)
+src/index.html              FUENTE del HTML (20 <section class="slide">, imágenes como <x-img>)
+src/ilustraciones/*.svg     las dos "fotos" vectoriales del caso real (van como WebP: la escena las repite ~25 veces)
 tools/build.mjs             src/index.html → site/index.html (expande <x-img>, versiona CSS/JS, limpia variantes huérfanas)
 tools/images.json           qué imagen de Canva va con qué nombre, anchos, recortes y zonas a difuminar
 tools/portrait.mjs          recorte del retrato + versión de 120 px para el retrato de puntos
+tools/ilustraciones.mjs     src/ilustraciones/*.svg → site/assets/img/*.webp
 tools/serve.py              servidor local silencioso (pruebas)
 tools/qa.py                 QA con Playwright: capturas por diapositiva, consola, pruebas de interacción
 tools/og_image.py           og:image a partir de la portada real
@@ -16,7 +18,7 @@ tools/contact_sheet.mjs     hoja de contacto de una carpeta de imágenes (revisi
 site/                       lo que se publica (estático, sin build en el servidor)
   index.html                GENERADO: no editar a mano
   assets/css/app.css        estilos (tokens → base → cromo → deck → componentes → diapositivas → diálogos → animación → sin JS → impresión)
-  assets/js/app.js          motor + efectos, un solo módulo (~46 KB sin comprimir, 15 KB con gzip)
+  assets/js/app.js          motor + efectos, un solo módulo (~59 KB sin comprimir, 19 KB con gzip)
   assets/img/               GENERADO por npm run img y tools/portrait.mjs (+ manifest.json)
   assets/fonts/archivo-es.woff2   Archivo variable recortada (ver performance.md)
 ```
@@ -43,7 +45,7 @@ site/                       lo que se publica (estático, sin build en el servid
 - Scroll interno primero: si `.slide__scroll` aún puede moverse en esa dirección, el gesto es suyo. En táctil se mira
   el estado al empezar el gesto, así llegar al borde no salta de diapositiva sin un gesto nuevo.
 - Rutas: `history.replaceState` con `#id` al navegar; `pushState` cuando se llega por un enlace (el botón Atrás vuelve).
-- Accesibilidad: diapositivas inactivas con `inert`; región `aria-live` anuncia "N de 17: título"; con teclado el foco
+- Accesibilidad: diapositivas inactivas con `inert`; región `aria-live` anuncia "N de 20: título"; con teclado el foco
   pasa al `h2` (`tabindex="-1"`) de la nueva diapositiva.
 - Sin JS: el `<html>` queda con `no-js` y el sitio es una página larga normal (pestañas abiertas, imágenes enlazadas).
 - Impresión / "Descargar en PDF" (en el índice): fuerza la carga de todas las imágenes y usa `@media print`
@@ -62,6 +64,14 @@ site/                       lo que se publica (estático, sin build en el servid
 | `chat` | Banca | Mensajes del bot aparecen uno a uno (datos ficticios) | Cada vez que se entra |
 | `tabs` | Marketing, Seguridad, Apps, Web | Recorrido guiado: avanza de pestaña cada 5 s con barra de progreso; las no vistas laten (`is-new`). Se pausa con el mouse encima y se apaga para siempre en ese grupo al primer clic, tecla, toque, foco o zoom | Mientras la diapositiva está activa; nunca con movimiento reducido |
 | `aimap` | IA | Mapa: orquestador + 8 nodos con paquetes (SVG `animateMotion`). El agente tipea la instrucción y el código; cada línea con `data-show` ilumina sus nodos y cables (`is-hot`). Alterna 2 escenarios | Bucle; el SVG se pausa (`pauseAnimations`) fuera de la diapositiva |
+| `fabrica` | Fábrica de contenidos | Una cámara sigue a una noticia por seis estaciones. `TURNOS` tiene el guion de cada una; `cinta()` viste todas las piezas cada vez que la línea avanza | Recorrido completo ~27 s por nota, alterna dos; al tocar un paso va a esa estación y se queda |
+| `agentes` | Agentes en el equipo | Una corrida de un agente en 12 momentos (`p1` a `p12`): el JS solo agrega clases y el CSS destapa lo que toca | Bucle de ~20 s |
+| `memoria` | Aprendizajes | El trazo se dibuja con CSS (`mem-traza`); el JS solo da la lectura al pasar el mouse, sacada del propio `d` del SVG | Cada vez que se entra |
+
+**La cámara de la fábrica.** Todo se mide en `em` de `.fab__world` (1/27 del alto de la escena) y una estación mide
+`--w`. Mover la cámara es cambiar `--at` (la estación) y dejar que la transición de `transform` haga el resto; el plano
+general es la misma transformación con giro y profundidad (`--ry`, `--tz`). El estado base del CSS es el final, así que
+sin JS y al imprimir se ve la estación del medio terminada; los cuadros iniciales viven en `@media screen` bajo `.is-live`.
 
 Las escenas de código comparten `codeScene()` (tipeo de la instrucción, líneas con `data-show` que revelan algo al
 terminar) y todas usan `seq(el)`/`stopSeq(el)`: temporizadores cancelables que se limpian al salir de la diapositiva.
@@ -86,7 +96,8 @@ Contrato de un efecto: `FX.nombre = { init(el), enter(el, primeraVez, reanudar),
 `requestAnimationFrame` corriendo fuera de su diapositiva.
 
 Al volver a una diapositiva ya vista, `deck.show()` llama a `fx.prepare(to)` antes de empezar la transición: cada
-escena que dejó `el._reset` (lo define su `enter`) vuelve a su cuadro inicial sin animar. Sin esto, durante los
+escena que dejó `el._reset` (lo define su `enter`, o su `init` si ya la primera entrada tiene que nacer en su cuadro
+inicial, como `fabrica` y `agentes`) vuelve a su cuadro inicial sin animar. Sin esto, durante los
 300 ms previos a `.is-play` asomaba el final de la visita anterior y después saltaba al inicio.
 
 ## Datos personales

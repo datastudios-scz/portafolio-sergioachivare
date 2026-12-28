@@ -140,6 +140,35 @@ Portada (oscura)                                Caso (clara)
 - **Bajada:** "Cada herramienta y cada práctica de estos pilares la he aplicado en empresas reales", porque ahora los
   pilares también tienen normas y prácticas, no solo herramientas.
 
+## Quinta ronda (2026-12-28): el caso real
+
+Pedido del dueño: mostrar "de manera espectacular" cómo se resolvió un caso con IA y agentes, justo después de `#ia`.
+Tres diapositivas, en el orden en que se entiende: el recorrido, los agentes y lo aprendido.
+
+- **Una cámara, no tarjetas:** la fábrica es una línea larga con seis estaciones y la cámara sigue a **una** noticia.
+  Abre con un plano general en perspectiva (la línea se pierde en el fondo), baja a la primera estación y avanza con la
+  pieza, que se va transformando a la vista: nota, arte, sello, publicación. Los bordes de la escena se pierden en la
+  noche para que se entienda que la línea sigue más allá de la pantalla.
+- **Quién trabaja, siempre a la vista:** cada estación dice con palabra y color si es robot, IA, reglas o persona. Es
+  la idea central del caso: la IA es un paso entre controles, no toda la solución.
+
+  | Quién | Hex | Dónde |
+  |---|---|---|
+  | Robot (y visión) | `#C9C1F8` | Lee, Pinta, Publica |
+  | IA | `#9382FF` | Escribe |
+  | Reglas, en verde | `#7CE0C3` | Controla, lo que sale solo, el arreglo en el gráfico |
+  | Persona | `--saffron` | Firma |
+  | Con cuidado | `#FFB02E` | Semáforo en ámbar |
+
+  Los cuatro primeros se separan también con daltonismo (ΔE ≥ 15 sobre `--ink`) y nunca van sin su palabra al lado.
+- **Dos notas que terminan distinto:** Deportes sale sola y Política la firma una persona. Explica la regla sin texto.
+- **El agente se ve por dentro:** arriba, la conversación de la tarea como la usa el equipo; debajo, asomando, la ficha
+  del agente. La parte que está usando se enciende en azafrán: así "herramientas con nivel", "memoria con fuente" y
+  "topes" se ven en uso y no son una lista de promesas.
+- **Un gráfico real para hablar de producción:** la curva de memoria que subía y el arreglo que la dejó plana. Un solo
+  eje, dos tramos de la misma serie, tres rótulos directos y lectura al pasar el mouse.
+- **La persona manda:** el recorrido avanza solo, pero al tocar un paso la cámara va a esa estación y se queda ahí.
+
 ## Revisión contra lo genérico (antes de construir)
 
 | Idea inicial | Por qué era genérica | Cambio |
@@ -149,4 +178,6 @@ Portada (oscura)                                Caso (clara)
 | Roles rotando con efecto máquina de escribir | Segundo movimiento ambiental compitiendo | Roles en una frase; el único movimiento ambiental es el retrato |
 | Etiquetas en mono mayúsculas sobre cada título | Cromo de plantilla | El capítulo vive solo en la barra superior |
 | Puntos de paginación genéricos | No dicen nada del sujeto | Riel de linaje de datos |
+| Caso real como tarjetas "problema, solución, resultado" | Es la plantilla de todo portafolio | Una línea de producción que se recorre con la cámara |
+| Agentes como robots o cerebros con luces | Cliché de IA | La ficha del agente trabajando sobre una tarea |
 | Treemap de habilidades con tamaños | Inventaría cifras que no existen | Pilares con herramientas reales, sin números falsos |

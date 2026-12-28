@@ -6,8 +6,9 @@ migrada y rediseñada desde Canva.
 
 **Sitio:** https://datastudios-scz.github.io/portafolio-sergioachivare/
 
-- 17 diapositivas: perfil, pilares, arquitectura completa, Portal BI tokenizado + IA (con maquetas animadas),
-  tableros por rubro y construcción con MCP, ciberseguridad, infraestructura como código, apps, sistemas web, IA y contacto.
+- 20 diapositivas: perfil, pilares, arquitectura completa, Portal BI tokenizado + IA (con maquetas animadas),
+  tableros por rubro y construcción con MCP, ciberseguridad, infraestructura como código, apps, sistemas web, IA,
+  un caso real de punta a punta (una fábrica de contenidos con agentes de IA en producción) y contacto.
 - Navegación con rueda, teclado, swipe, índice y enlaces directos (`#portal`, `#seguridad`, …). Descarga en PDF.
 - Estático, sin frameworks: HTML + CSS + un módulo JS. Imágenes AVIF/WebP retina, fuente propia recortada.
 - Datos personales de terceros difuminados en las capturas.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <title>Una autoridad habla ante los micrófonos, con un puente detrás</title>
+  <defs>
+    <linearGradient id="g-tarde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35308F"/><stop offset=".46" stop-color="#9A5BB4"/><stop offset=".74" stop-color="#F28E7C"/><stop offset="1" stop-color="#FFC27A"/></linearGradient>
+    <linearGradient id="g-rio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0A07F"/><stop offset="1" stop-color="#4B3A93"/></linearGradient>
+    <linearGradient id="g-saco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C2FA8"/><stop offset="1" stop-color="#1D1660"/></linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#g-tarde)"/>
+  <circle cx="196" cy="112" r="21" fill="#FFE9B8" opacity=".95"/><circle cx="196" cy="112" r="40" fill="#FFE0A0" opacity=".22"/>
+  <path d="M0 122 38 92l26 18 34-32 40 38 30-20 38 24 44-34 34 28 36-22v60H0z" fill="#5A3F97" opacity=".55"/>
+  <path d="M0 140h320v60H0z" fill="url(#g-rio)"/><path d="M168 146h60M176 153h42M184 160h26M20 158h40M244 164h50M120 172h64" stroke="#FFE3B0" stroke-width="1.800" stroke-linecap="round" opacity=".5"/>
+  <g fill="none" stroke="#1B1450"><path d="M0 134h320" stroke-width="5"/><path d="M168 150V60M252 150V60" stroke-width="5.500"/><path d="M168 64 104 133M168 74l-46 59M168 86l-29 47M168 64l42 69M168 76l25 57M252 64l-42 69M252 76l-25 57M252 64l64 69M252 76l44 57M252 88l26 45" stroke-width="1.300" opacity=".85"/></g>
+  <path d="M287 200V34" stroke="#E9E5FF" stroke-width="3"/><path d="M288 36c12-8 20 6 32 0v44c-12 6-20-8-32 0z" fill="#FF5A4F"/><path d="M296 32.800c6 1 9 4.400 14 5.200v44c-5-1-8-4-14-5.600z" fill="#D93A35" opacity=".55"/>
+  <path d="M52 200c0-36 5-60 22-70l15-7h18l15 7c17 10 22 34 22 70z" fill="url(#g-saco)"/>
+  <path d="M86 122h24l-12 34z" fill="#fff"/><path d="M89 123 98 153l-13-14-9-10zM107 123l-9 30 13-14 9-10z" fill="#2A208A"/>
+  <path d="M90.500 106h15v15c-2 7-13 7-15 0z" fill="#B27450"/>
+  <path d="M77.500 88c-3-24 7-36 21-36s23.500 12 20 36c-1 12-3 22-7 30l-5-10h-17l-5 10c-4-8-6-18-7-30z" fill="#2A1626"/>
+  <path d="M83.800 82c0-14 6-20.500 14.400-20.500s14.400 6.500 14.400 20.500-5.400 27-14.400 27-14.400-13-14.400-27z" fill="#D89B74"/>
+  <path d="M100 61.600c7.600.700 12.600 7 12.600 20.400 0 14-5.400 27-14.400 27 7.400-8 8-33 1.800-47.400z" fill="#B5734D" opacity=".4"/>
+  <path d="M82.800 83c-1-17 5.500-24 14-25 10-1 17.500 7 16.300 25-2-9-6.500-15-13-18-3.500 5-10 8.500-17.300 18z" fill="#2A1626"/>
+  <path d="M88.700 83.500h6M102 83.500h6" stroke="#2A1626" stroke-width="2.200" stroke-linecap="round"/><path d="M88 79.500l6.500-1M108.600 79.500l-6.500-1" stroke="#2A1626" stroke-width="1.400" stroke-linecap="round"/>
+  <path d="M93.300 96.500c2.600 2.800 7.400 2.800 10 0" stroke="#9A3D3D" stroke-width="2.200" stroke-linecap="round" fill="none"/>
+  <path d="M44 166h108l-7 34H51z" fill="#E9E5FF"/><path d="M40 160h116v8H40z" fill="#C9C1F2"/><path d="M118 168h34l-7 32h-22z" fill="#A79EDB" opacity=".5"/>
+  <g stroke="#14102F" stroke-width="2.400" stroke-linecap="round" fill="none"><path d="M78 161c0-9 4-14 9-17M98 161v-15M118 161c0-9-4-14-9-17"/></g>
+  <g stroke-linecap="round"><path d="M87 144l4-6" stroke="#14102F" stroke-width="7"/><path d="M98 146v-7" stroke="#FFC233" stroke-width="7"/><path d="M109 144l-4-6" stroke="#6E5BFF" stroke-width="7"/></g>
+</svg>
