@@ -2,20 +2,20 @@
 
 Skill: `web-perf`. Medido sobre el sitio publicado (GitHub Pages, con compresión real), Lighthouse 12.
 
-## Presupuesto y estado (2026-11-13)
+## Presupuesto y estado (2026-12-28)
 
 | Métrica | Meta | Medido |
 |---|---|---|
-| Peso total de la carga inicial (comprimido) | ≤ 300 KB | **142 KB** |
-| JS propio sin comprimir | ≤ 60 KB | ~47 KB (16 KB transferidos) |
-| LCP móvil | ≤ 2,0 s | **1,3–1,6 s** |
+| Peso total de la carga inicial (comprimido) | ≤ 300 KB | **158 KB** |
+| JS propio sin comprimir | ≤ 60 KB | ~59 KB (19 KB transferidos). Al límite: otra escena con guion propio pide partir el módulo |
+| LCP móvil | ≤ 2,0 s | **1,6–1,8 s** |
 | CLS | ≤ 0,02 | **0** |
-| TBT móvil | ≤ 100 ms | **50 ms** de mediana (5 corridas; ver nota) |
-| Lighthouse móvil | 95 / 95 / 100 / 100 | **98 / 100 / 100 / 100** de mediana |
+| TBT móvil | ≤ 100 ms | **30 ms** de mediana (3 corridas; ver nota) |
+| Lighthouse móvil | 95 / 95 / 100 / 100 | **100 / 100 / 100 / 100** de mediana |
 | Lighthouse escritorio | — | **100 / 100 / 100 / 100** |
 
-Carga inicial por tipo (transferido, 2026-11-13, tercera ronda): HTML 22 KB · fuente 52 KB · imágenes 34 KB ·
-CSS 17 KB · JS 16 KB.
+Carga inicial por tipo (transferido, 2026-12-28): HTML 26 KB · fuente 52 KB · imágenes 34 KB · CSS 24 KB · JS 19 KB.
+Las dos ilustraciones del caso real (29 y 17 KB) se descargan recién al llegar a la diapositiva de al lado.
 
 **Nota sobre la TBT.** Lighthouse móvil usa throttling *simulado*: multiplica por 4 lo que dura cada tarea en el
 equipo que mide. Con el equipo ocupado aparecen tareas largas que un celular real no tendría: en 5 corridas seguidas
@@ -34,8 +34,14 @@ Las capturas de cada diapositiva se descargan cuando esa diapositiva queda al la
 | 2026-11-13 | Sin layout forzado al arrancar + arreglos de A11y | **100 / 100 / 100 / 100** | 1,4–1,6 s | 0–20 ms | 123 KB |
 | 2026-11-13 | Rediseño v2: 17 diapositivas, 4 maquetas animadas, íconos SVG (HTML 91 KB sin comprimir) | 99 / 100 / 100 / 100 | 1,6 s | 80 ms | 134 KB |
 | 2026-11-13 | Tercera ronda: login y visor con chat como el producto real, pestañas guiadas, mapa de IA; se quitan 6 capturas (HTML 96 KB, JS 47 KB sin comprimir) | 98 / 100 / 100 / 100 (mediana de 5; Perf 88–100) | 1,3–1,6 s | 50 ms (mediana; 0–490) | 142 KB |
+| 2026-12-28 | Quinta ronda: el caso real, 3 diapositivas y 3 escenas (HTML 114 KB, CSS 104 KB, JS 59 KB sin comprimir) | 100 / 100 / 100 / 100 (mediana de 3; Perf 99–100) | 1,6–1,8 s | 30 ms (mediana; 20–30) | 158 KB |
 
 (La variación de LCP entre corridas en vivo es de ±0,3 s por la red; se toman dos corridas.)
+
+**Fluidez de las escenas** (2026-12-28, Chrome con la placa integrada, 1440×900 y 1920×1080): la fábrica, los agentes y
+la curva de memoria corren a 58–60 cuadros por segundo, con 16,7 ms de mediana. En la primera visita quedan dos tirones:
+~200 ms en la fábrica, a propósito cuando la escena está a oscuras y nada se mueve, y ~100 ms al empezar a entrar a los
+agentes.
 
 ## Qué se hizo y por qué
 
