@@ -14,7 +14,8 @@ dirección y gerencia.
 Quinta ronda (2026-12-28): después de IA entra un **caso real** en dos diapositivas, a pedido del dueño: una fábrica
 de contenidos con agentes de IA que lleva las notas de un canal de televisión a sus redes. Cuenta cómo se resolvió
 (`#fabrica`) y cómo trabajan los agentes con el equipo (`#agentes`). Hubo una tercera, `#aprendizajes` (un gráfico,
-seis lecciones y cuatro cifras de resultado): el dueño la quitó el mismo día porque estaba de más.
+seis lecciones y cuatro cifras de resultado): el dueño la quitó el mismo día porque estaba de más. También ese día pidió
+que el título diga para quién fue, sin miedo y con todas las letras, para que el caso tenga su peso.
 
 | # | Diapositiva (`#id`) | Viene de | Contenido / imágenes | Notas |
 |---|---|---|---|---|
@@ -34,7 +35,7 @@ seis lecciones y cuatro cifras de resultado): el dueño la quitó el mismo día 
 | 14 | Apps `#apps` | Canva 26–29 | `app-*` (12) en pestañas | Credenciales, CI y celulares difuminados |
 | 15 | Sistemas web `#web` | Canva 30–31 | `web-pautas`, `web-ventas` | |
 | 16 | IA `#ia` | Canva 32–34 + pedido del dueño | mapa animado: orquestador + 8 nodos, y el código del agente | Dos escenarios alternados: IA local que resume ventas y avisa por WhatsApp; RAG en la nube que publica un asistente en el portal |
-| 17 | Fábrica de contenidos `#fabrica` | caso real del dueño | maqueta animada + 2 ilustraciones propias (`caso-gol`, `caso-puente`) | Una noticia recorre seis estaciones: Lee (robot), Escribe (IA), Pinta (visión), Controla (reglas), Firma (persona), Publica (robot). Dos notas de ejemplo: Deportes sale sola; Política queda en ámbar y la firma una persona |
+| 17 | Fábrica de contenidos `#fabrica` | caso real del dueño | maqueta animada + 2 ilustraciones propias (`caso-gol`, `caso-puente`) | Título "CASO REAL: fábrica de contenidos con agentes de IA para UNITEL, el canal de televisión más grande de Bolivia" (palabras del dueño). Una noticia recorre seis estaciones: Lee (robot), Escribe (IA), Pinta (visión), Controla (reglas), Firma (persona), Publica (robot). Dos notas de ejemplo: Deportes sale sola; Política queda en ámbar y la firma una persona |
 | 18 | Agentes en el equipo `#agentes` | caso real del dueño | maqueta animada: la conversación de la tarea y la ficha del agente | Se ve una corrida completa: pedido con @, instrucciones, herramientas con nivel, memoria con fuente, topes y firma |
 | 19 | Contacto `#contacto` | Canva 1, 35 | `retrato` | "Gracias por tu visita a mi portafolio"; WhatsApp, correo y teléfono |
 
@@ -42,10 +43,11 @@ Las maquetas (portal, chat, VS Code, terminal, mapa de IA) son HTML/CSS vectoria
 (ACME Analytics, Nordex Datos, Andina Retail; dominio portal.tuempresa.com). No muestran datos reales de clientes.
 Las cifras del visor con chat cuadran entre sí: KPI (5,41 M, +9,7 %), barras, tabla por sucursal y la respuesta
 de la IA (Online +34,4 %, de 701.300 a 942.800; Norte −3,2 %).
-**El caso real (17 y 18).** El cliente no se nombra en ningún lado, ni en el sitio ni en este repo. Las escenas llevan
-"Datos de ejemplo": las notas, las personas, las vistas y los costos son inventados. El único número real es el de la
-bajada, unas 100 notas por día que antes se pasaban a mano. No se publican resultados, porcentajes de mejora ni costos
-del cliente.
+**El caso real (17 y 18).** El cliente se nombra en el título de la 17 y en el capítulo de las dos ("Caso real: UNITEL",
+en la barra y en el índice), por decisión del dueño. En nada más: la marca de las maquetas sigue siendo "tu canal", y no
+van sistemas internos, direcciones ni personas. Las escenas llevan "Datos de ejemplo": las notas, las personas, las
+vistas y los costos son inventados. El único número real es el de la bajada, unas 100 notas por día que antes se pasaban
+a mano. No se publican resultados, porcentajes de mejora ni costos del cliente.
 Diapositivas de transición del original ("¿Seguimos?", "¿Qué te parece el portal?") → reemplazadas por el riel de
 capítulos y el índice. No hay enlaces que salten fuera de la secuencia (pedido del dueño).
 

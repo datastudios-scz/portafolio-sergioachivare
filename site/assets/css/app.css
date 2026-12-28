@@ -951,9 +951,10 @@ strong { font-weight: 680; }
 }
 [data-nota="gol"] { --foto: url("../img/caso-gol.webp"); --p45: 88.75%; --p11: 100%; --p916: 80%; --m0: 25%; --m1: 44.4%; --cx: 63%; --cy: 19%; }
 [data-nota="puente"] { --foto: url("../img/caso-puente.webp"); --p45: 11.25%; --p11: 0%; --p916: 20%; --m0: 25%; --m1: 5.6%; --cx: 24.3%; --cy: 26%; }
-.slide--fabrica h2 { max-width: 22ch; }
-.slide--fabrica .slide__head--row { flex-wrap: nowrap; }
-.slide--fabrica .lead { flex: 0 1 52ch; max-width: 52ch; text-wrap: pretty; }
+/* el título nombra al cliente: dos líneas a todo el ancho (la más larga mide 20,3em) y la bajada en una sola, debajo */
+.slide--fabrica h2 { max-width: none; font-size: clamp(1.9rem, min(4vw, 7.3vh), 4.4rem); margin-bottom: .24em; }
+.slide--fabrica h2 span { display: block; }
+.slide--fabrica .lead { max-width: none; text-wrap: balance; }
 .fab__stage {
   position: relative; width: 100vw; height: var(--h); margin-left: calc(50% - 50vw + var(--rail-w) / 2); overflow: hidden;
 }
@@ -1168,7 +1169,9 @@ strong { font-weight: 680; }
   .is-live .st:not(.s1) .pub li { opacity: 0; transform: translate(-9em, 3em) scale(.6); }
 }
 @media (min-width: 761px) and (max-width: 1000px) { .fab__steps button { flex-direction: column; gap: 2px; } }
+@media (min-width: 761px) and (max-width: 1000px) and (min-height: 1000px) { .slide--fabrica h2 { font-size: 5.8vw; } }
 @media (max-width: 760px) {
+  .slide--fabrica h2 { font-size: clamp(1.5rem, 7.7vw, 2.6rem); }
   .fab { --h: 350px; --w: 31em; --x0: .95em; --pz: 9.6em; --hueco: 1em; --pn: 17.5em; --e: .738; --ep: .66; }
   .fab.is-lejos { --cam: 1.7; --tx: calc(var(--h) * .34); --ty: 0; --tz: calc(var(--h) * -4.6); --ry: 60deg; }
   .fab__stage::before, .fab__stage::after, .esc .st__cab span:last-child, .fir__reparto li:nth-child(3) { display: none; }
@@ -1464,6 +1467,11 @@ dialog::backdrop { background: rgba(8, 6, 30, .72); backdrop-filter: blur(3px); 
   .pillar__shaft ul { gap: 4px; }
   .pillar__shaft li { font-size: .8rem; }
   .temple__floor { padding: 6px 12px; }
+  /* 1280×637 es una laptop de 1920×1200 al 150 %: ahí el título, la escena y los seis pasos entran sin desplazar */
+  .slide--fabrica .slide__scroll { padding-top: calc(var(--bar-h) + 4px); padding-bottom: 14px; }
+  .slide--fabrica .slide__head { margin-bottom: 12px; }
+  .slide--fabrica .lead { line-height: 1.4; }
+  .fab__steps { margin-top: 14px; }
 }
 
 /* ---------- Sin JS: página larga normal ---------- */

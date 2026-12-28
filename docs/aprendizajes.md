@@ -191,6 +191,16 @@ Bitácora de lecciones no obvias. Formato: **Problema → Causa → Solución �
 - **Solución:** en pantallas de hasta 800 px de alto, 3 px entre puntos y 9 entre capítulos. Entran en 650 px de alto.
 - **Cómo evitarlo:** al sumar una diapositiva, mirar el riel en 1280×720 y 1366×650.
 
+## 2026-12-28 · 1280×720 no es el alto real de una laptop
+
+- **Problema:** un título más alto entraba en 1280×720 y se habría cortado en la laptop del dueño.
+- **Causa:** una pantalla de 1920×1200 con la escala de Windows al 150 % son 1280×800, y la barra de tareas y la del
+  navegador dejan unos 640 px de alto. `tools/qa.py` prueba 720.
+- **Solución:** el tamaño del título depende también del alto (`min(4vw, 7.3vh)`) y en pantallas de hasta 800 px se
+  achican los márgenes de la diapositiva, no la escena.
+- **Cómo evitarlo:** medir en 1280×637 lo que cambie de alto. Siete diapositivas de antes se desplazan ahí entre 16 y 81 px
+  (la pista de "hay más abajo" sale desde los 24).
+
 ## 2026-12-28 · Las capturas en paralelo daban errores que no eran del sitio
 
 - **Problema:** con varias capturas a la vez aparecía `ERR_CONNECTION_REFUSED` en imágenes que sí existen.

@@ -145,6 +145,10 @@ Portada (oscura)                                Caso (clara)
 Pedido del dueño: mostrar "de manera espectacular" cómo se resolvió un caso con IA y agentes, justo después de `#ia`.
 Dos diapositivas, en el orden en que se entiende: el recorrido y los agentes.
 
+- **El título es la credencial:** dice qué es y para quién, en dos líneas a todo el ancho: "CASO REAL: fábrica de
+  contenidos con agentes de IA" y "para UNITEL, el canal de televisión más grande de Bolivia".
+  El corte cae siempre entre las dos ideas (en celular y tableta vertical, dos líneas para cada
+  una) y la bajada va en una sola línea para que la escena no pierda alto. Entra completa desde 1280×637.
 - **Una cámara, no tarjetas:** la fábrica es una línea larga con seis estaciones y la cámara sigue a **una** noticia.
   Abre con un plano general en perspectiva (la línea se pierde en el fondo), baja a la primera estación y avanza con la
   pieza, que se va transformando a la vista: nota, arte, sello, publicación. Los bordes de la escena se pierden en la
