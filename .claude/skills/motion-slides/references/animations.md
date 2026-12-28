@@ -20,7 +20,6 @@ cuenta, una estructura que se construye, un producto que se usa. Nada de "aparec
 | Mosaicos de rubros | escalonados 50 ms | `in-pop` | estado final |
 | Fábrica: escena a oscuras → se enciende (0,7 s) → plano general → la cámara baja (1,3 s) → seis estaciones | ~27 s por nota, 2 notas | cámara `cubic-bezier(.66,0,.16,1)`; cinta 1,15 s `cubic-bezier(.6,0,.18,1)`; sello con rebote | estación del medio terminada |
 | Agente en una tarea: pedido (32 ms/carácter) → instrucciones → foto → encuadres → norma → elige → rehace → topes → respuesta → revisor → firma | ~15 s + 5,5 s de pausa | la parte en uso se enciende en azafrán; el arte se corre 1 s `cubic-bezier(.6,0,.18,1)` | corrida terminada |
-| Curva de memoria: sube, se detiene en el arreglo y sigue plana | 4 s | `clip-path` lineal con pausa; rótulos con `in-pop` | curva completa |
 
 ## Reglas
 

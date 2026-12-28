@@ -143,7 +143,7 @@ Portada (oscura)                                Caso (clara)
 ## Quinta ronda (2026-12-28): el caso real
 
 Pedido del dueño: mostrar "de manera espectacular" cómo se resolvió un caso con IA y agentes, justo después de `#ia`.
-Tres diapositivas, en el orden en que se entiende: el recorrido, los agentes y lo aprendido.
+Dos diapositivas, en el orden en que se entiende: el recorrido y los agentes.
 
 - **Una cámara, no tarjetas:** la fábrica es una línea larga con seis estaciones y la cámara sigue a **una** noticia.
   Abre con un plano general en perspectiva (la línea se pierde en el fondo), baja a la primera estación y avanza con la
@@ -156,7 +156,7 @@ Tres diapositivas, en el orden en que se entiende: el recorrido, los agentes y l
   |---|---|---|
   | Robot (y visión) | `#C9C1F8` | Lee, Pinta, Publica |
   | IA | `#9382FF` | Escribe |
-  | Reglas, en verde | `#7CE0C3` | Controla, lo que sale solo, el arreglo en el gráfico |
+  | Reglas, en verde | `#7CE0C3` | Controla, lo que sale solo |
   | Persona | `--saffron` | Firma |
   | Con cuidado | `#FFB02E` | Semáforo en ámbar |
 
@@ -165,9 +165,9 @@ Tres diapositivas, en el orden en que se entiende: el recorrido, los agentes y l
 - **El agente se ve por dentro:** arriba, la conversación de la tarea como la usa el equipo; debajo, asomando, la ficha
   del agente. La parte que está usando se enciende en azafrán: así "herramientas con nivel", "memoria con fuente" y
   "topes" se ven en uso y no son una lista de promesas.
-- **Un gráfico real para hablar de producción:** la curva de memoria que subía y el arreglo que la dejó plana. Un solo
-  eje, dos tramos de la misma serie, tres rótulos directos y lectura al pasar el mouse.
 - **La persona manda:** el recorrido avanza solo, pero al tocar un paso la cámara va a esa estación y se queda ahí.
+- **El caso se ve, no se enumera:** una tercera diapositiva con lecciones y cifras estaba de más y el dueño la quitó el
+  mismo día. Lo aprendido ya se nota en las otras dos: el control de lo que inventa la IA, los topes, la firma.
 
 ## Revisión contra lo genérico (antes de construir)
 

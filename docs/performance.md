@@ -7,7 +7,7 @@ Skill: `web-perf`. Medido sobre el sitio publicado (GitHub Pages, con compresió
 | Métrica | Meta | Medido |
 |---|---|---|
 | Peso total de la carga inicial (comprimido) | ≤ 300 KB | **158 KB** |
-| JS propio sin comprimir | ≤ 60 KB | ~59 KB (19 KB transferidos). Al límite: otra escena con guion propio pide partir el módulo |
+| JS propio sin comprimir | ≤ 60 KB | ~58 KB (18 KB transferidos). Al límite: otra escena con guion propio pide partir el módulo |
 | LCP móvil | ≤ 2,0 s | **1,6–1,8 s** |
 | CLS | ≤ 0,02 | **0** |
 | TBT móvil | ≤ 100 ms | **30 ms** de mediana (3 corridas; ver nota) |
@@ -16,6 +16,8 @@ Skill: `web-perf`. Medido sobre el sitio publicado (GitHub Pages, con compresió
 
 Carga inicial por tipo (transferido, 2026-12-28): HTML 26 KB · fuente 52 KB · imágenes 34 KB · CSS 24 KB · JS 19 KB.
 Las dos ilustraciones del caso real (29 y 17 KB) se descargan recién al llegar a la diapositiva de al lado.
+Estas medidas son con tres diapositivas del caso. Una se quitó el mismo día y la página quedó unos 3 KB más liviana;
+no se volvió a medir.
 
 **Nota sobre la TBT.** Lighthouse móvil usa throttling *simulado*: multiplica por 4 lo que dura cada tarea en el
 equipo que mide. Con el equipo ocupado aparecen tareas largas que un celular real no tendría: en 5 corridas seguidas
@@ -38,10 +40,9 @@ Las capturas de cada diapositiva se descargan cuando esa diapositiva queda al la
 
 (La variación de LCP entre corridas en vivo es de ±0,3 s por la red; se toman dos corridas.)
 
-**Fluidez de las escenas** (2026-12-28, Chrome con la placa integrada, 1440×900 y 1920×1080): la fábrica, los agentes y
-la curva de memoria corren a 58–60 cuadros por segundo, con 16,7 ms de mediana. En la primera visita quedan dos tirones:
-~200 ms en la fábrica, a propósito cuando la escena está a oscuras y nada se mueve, y ~100 ms al empezar a entrar a los
-agentes.
+**Fluidez de las escenas** (2026-12-28, Chrome con la placa integrada, 1440×900 y 1920×1080): la fábrica y los
+agentes corren a 58–59 cuadros por segundo, con 16,7 ms de mediana. En la primera visita quedan dos tirones: ~200 ms en
+la fábrica, a propósito cuando la escena está a oscuras y nada se mueve, y ~100 ms al empezar a entrar a los agentes.
 
 ## Qué se hizo y por qué
 

@@ -1172,30 +1172,6 @@ FX.agentes = {
   },
 };
 
-/* ---------- Caso real: la curva de memoria ----------
-   El trazo se dibuja con CSS. Aquí solo la lectura: el camino del SVG ya trae el dato
-   (x = horas desde el 26 de diciembre, y = 1300 menos los MB), así que no se repite en otro lado. */
-FX.memoria = {
-  init(el) {
-    const plot = $('.mem__plot', el), cruz = $('.mem__cruz', el), tip = $('.mem__tip', el);
-    const pts = $$('.mem__l', el).flatMap((p) => p.getAttribute('d').slice(1).split('L').map((c) => c.split(',').map(Number)));
-    const leer = (e) => {
-      const r = plot.getBoundingClientRect(), h = ((e.clientX - r.left) / r.width) * 60;
-      const [x, y] = pts.reduce((a, b) => (Math.abs(b[0] - h) < Math.abs(a[0] - h) ? b : a));
-      const px = (x / 60) * r.width, py = (y / 1300) * r.height, min = Math.round((x % 24) * 60);
-      cruz.style.transform = `translateX(${px}px)`;
-      cruz.style.setProperty('--py', `${py}px`);
-      tip.innerHTML = `<b>${numFmt(0).format(1300 - y)} MB</b> ${26 + Math.floor(x / 24)} dic, ${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
-      // arriba y a la izquierda del punto: la línea sube, así que ahí nunca la tapa
-      tip.style.transform = `translate(${Math.max(0, px - tip.offsetWidth - 10)}px, ${Math.max(-8, py - tip.offsetHeight - 10)}px)`;
-      plot.classList.add('is-leyendo');
-    };
-    plot.addEventListener('pointermove', leer);
-    plot.addEventListener('pointerdown', leer);
-    plot.addEventListener('pointerleave', () => plot.classList.remove('is-leyendo'));
-  },
-};
-
 /* ---------- Banca: mensajes del bot ---------- */
 FX.chat = {
   enter(el, first, resume) {
